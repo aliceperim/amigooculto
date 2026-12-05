@@ -161,7 +161,7 @@ export function settingsFormHtml(group = {}) {
       <div><label class="field-label" for="gift-budget">Valor</label>
       <input class="field" id="gift-budget" maxlength="40" placeholder="Ex.: Até R$ 80" value="${escapeHtml(gift.budget)}" /></div>
       <div><label class="field-label" for="gift-date">Data da troca</label>
-      <input class="field" id="gift-date" type="date" value="${escapeHtml(gift.date)}" /></div>
+      <input class="field" id="gift-date" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/aaaa" value="${escapeHtml(formatDate(gift.date))}" /></div>
     </div>
     <div class="field-label">O que cada participante preenche</div>
     <div class="field-hint">Além do nome e do e-mail. As respostas vão no e-mail de quem tirar a pessoa.</div>
@@ -197,12 +197,30 @@ export function bindSettingsForm(root, group = {}) {
     if (event.target.matches('[data-remove-field]')) { event.target.closest('.field-row').remove(); sync(); }
   });
   sync();
+  // Máscara dd/mm/aaaa: o seletor de data nativo segue o idioma do navegador, não o padrão brasileiro.
+  $('#gift-date', root).addEventListener('input', (event) => {
+    const digits = event.target.value.replace(/\D/g, '').slice(0, 8);
+    event.target.value = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('/');
+  });
+}
+
+/** "31/12/2026" -> "2026-12-31". Vazio -> "". Data inexistente -> erro. */
+export function parseBrDate(value) {
+  const text = value.trim();
+  if (!text) return '';
+  const match = text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  const [day, month, year] = match ? match.slice(1).map(Number) : [];
+  const date = match && new Date(Date.UTC(year, month - 1, day));
+  if (!date || date.getUTCDate() !== day || date.getUTCMonth() !== month - 1) {
+    throw new Error('Data da troca inválida. Use o formato dd/mm/aaaa, por exemplo 20/12/2026.');
+  }
+  return `${match[3]}-${match[2]}-${match[1]}`;
 }
 
 export function readSettingsForm(root) {
   return {
     name: $('#group-name', root).value,
-    gift: { theme: $('#gift-theme', root).value, budget: $('#gift-budget', root).value, date: $('#gift-date', root).value },
+    gift: { theme: $('#gift-theme', root).value, budget: $('#gift-budget', root).value, date: parseBrDate($('#gift-date', root).value) },
     fields: [...root.querySelectorAll('.field-row')].map((row) => ({
       id: row.dataset.id || undefined,
       label: row.querySelector('[name=label]').value,
