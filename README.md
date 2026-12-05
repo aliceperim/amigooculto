@@ -14,7 +14,7 @@ Em **Meus grupos**, quem organiza vê todos os grupos que criou. Na administraç
 
 - **Node.js 22+**, servidor HTTP próprio, sem framework.
 - **Firebase Firestore** como banco (plano gratuito Spark), acessado só pelo servidor com `firebase-admin`.
-- **Firebase Authentication** para o login de quem organiza (Google ou e-mail e senha).
+- **Firebase Authentication** para o login de quem organiza (e-mail e senha).
 - **Brevo** para o envio de e-mails transacionais (plano gratuito).
 - Front-end em HTML, CSS e JavaScript puros, sem etapa de build.
 
@@ -51,7 +51,7 @@ Todas as variáveis estão descritas em [`.env.example`](.env.example). O `.env`
 
 1. Crie um projeto no [console do Firebase](https://console.firebase.google.com).
 2. **Firestore Database → Criar banco de dados** (modo produção). As regras podem bloquear tudo, porque só o servidor acessa o banco.
-3. **Authentication → Método de login**: ative **E-mail/senha** e **Google**.
+3. **Authentication → Método de login**: ative **E-mail/senha**.
 4. **Configurações do projeto → Contas de serviço → Gerar nova chave privada**. Salve o JSON fora do git e aponte `FIREBASE_SERVICE_ACCOUNT_FILE` para ele, ou cole o conteúdo em `FIREBASE_SERVICE_ACCOUNT_JSON`. Essa chave é **secreta**.
 5. **Configurações do projeto → Seus apps → app Web**: copie o `firebaseConfig` para `FIREBASE_WEB_CONFIG`. Esse valor é **público**, porque só identifica o projeto.
 6. Ao publicar, inclua o domínio do site em **Authentication → Configurações → Domínios autorizados**.

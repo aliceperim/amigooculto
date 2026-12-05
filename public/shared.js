@@ -58,7 +58,6 @@ const AUTH_ERRORS = {
   'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
   'auth/invalid-email': 'E-mail inválido.',
   'auth/too-many-requests': 'Muitas tentativas. Espere um pouco e tente de novo.',
-  'auth/popup-closed-by-user': 'O login com Google foi cancelado.',
   'auth/network-request-failed': 'Sem conexão. Confira a internet e tente de novo.',
   'auth/operation-not-allowed': 'Esse tipo de login não está ativado no Firebase.',
 };
@@ -74,8 +73,6 @@ export function renderAuth(root, onSignedIn, { intro = 'Para criar e acompanhar 
     const signup = mode === 'signup';
     root.innerHTML = `
       <p class="intro">${intro}</p>
-      <button class="button button-light google-button" type="button" data-google>Continuar com Google</button>
-      <div class="separator-text"><span>ou com e-mail</span></div>
       <form class="auth-form">
         <label class="field-label" for="auth-email">E-mail</label>
         <input class="field" id="auth-email" name="email" type="email" autocomplete="email" required />
@@ -101,13 +98,6 @@ export function renderAuth(root, onSignedIn, { intro = 'Para criar e acompanhar 
       try {
         await sdk.sendPasswordResetEmail(auth, email);
         say('Se existir uma conta com esse e-mail, enviamos um link para criar uma nova senha.');
-      } catch (error) { say(authMessage(error)); }
-      return;
-    }
-    if (event.target.closest('[data-google]')) {
-      try {
-        const { user } = await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
-        onSignedIn(user);
       } catch (error) { say(authMessage(error)); }
     }
   };
