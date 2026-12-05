@@ -336,6 +336,11 @@ const ROUTES = [
 
 async function route(req, res) {
   const path = new URL(req.url, 'http://localhost').pathname;
+  // Usado por monitores (ex.: UptimeRobot) para manter o serviço acordado; não toca no banco.
+  if (path === '/healthz') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end('ok');
+  }
   if (!path.startsWith('/api/')) {
     if (req.method === 'GET') return serveStatic(req, res);
     return json(res, 405, { error: 'Método não permitido.' });

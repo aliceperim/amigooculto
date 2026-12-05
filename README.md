@@ -71,6 +71,8 @@ Remetentes de Gmail ou Hotmail funcionam para uso pessoal, mas podem cair no spa
 
 No plano gratuito, o serviço "dorme" sem uso, e o primeiro acesso depois disso demora cerca de um minuto.
 
+Para mantê-lo acordado, configure um monitor gratuito (por exemplo, [UptimeRobot](https://uptimerobot.com)) para acessar `/healthz` a cada 5 minutos. Essa rota responde `ok` sem consultar o banco. As 750 horas mensais gratuitas do Render cobrem um serviço ligado o mês inteiro.
+
 ## Privacidade e segurança
 
 - Os pares do sorteio nunca são enviados ao navegador de quem organiza. Só o e-mail de cada participante traz o próprio resultado.
