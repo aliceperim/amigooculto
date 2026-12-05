@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="Organize seu amigo oculto com facilidade e descubra seu presente em segredo." />
+    <title>AmigoOculto — um presente, uma surpresa</title>
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a class="brand" href="#inicio" aria-label="AmigoOculto início"><span class="brand-mark">a</span> amigo<span>oculto</span></a>
+      <nav class="top-nav"><a class="top-link" href="#como-funciona">Como funciona</a><a class="top-link" href="/meus-grupos.html">Meus grupos <span>↗</span></a></nav>
+    </header>
+
+    <main id="inicio" class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow reveal-in" style="--d:0"><span class="sparkle">✳</span> A brincadeira começa aqui</div>
+          <h1><span class="line reveal-in" style="--d:1">Um presente.</span><span class="line reveal-in" style="--d:2">Uma <em>surpresa.</em></span></h1>
+          <p class="hero-text reveal-in" style="--d:3">Organize o amigo oculto da sua turma sem complicação. Cada um recebe o seu por e-mail — e só o seu.</p>
+          <div class="hero-actions reveal-in" style="--d:4">
+            <button class="button button-dark" data-open="create">Criar um grupo <span>↗</span></button>
+            <a class="button button-light" href="#demo">Ver como funciona</a>
+          </div>
+          <div class="privacy-note reveal-in" style="--d:5"><span class="lock-icon">⌑</span> Seu sorteio é secreto. Até para quem organizou.</div>
+        </div>
+        <div class="hero-art reveal-in" style="--d:2" aria-label="Ilustração de presentes de amigo oculto. Toque nos presentes.">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span><span class="art-star star-three">✳</span>
+          <button class="gift gift-back" type="button" aria-label="Chacoalhar presente"><i></i><b></b></button>
+          <button class="gift gift-front" type="button" aria-label="Chacoalhar presente"><i></i><b></b><span class="gift-bow">✳</span></button>
+          <button class="gift gift-small" type="button" aria-label="Chacoalhar presente"><i></i><b></b></button>
+          <div class="art-caption"><span>toque nos presentes</span><span class="caption-line"></span></div>
+        </div>
+      </section>
+
+      <section class="steps" id="como-funciona">
+        <div class="section-heading"><span class="eyebrow">Sem papelzinho, sem confusão</span><h2>É simples assim.</h2></div>
+        <div class="step-grid">
+          <article class="step reveal-scroll"><span class="step-number">01</span><div class="step-icon icon-list">☷</div><h3>Crie o grupo</h3><p>Defina o presente e o que cada um conta sobre si, e mande o link de convite.</p></article>
+          <article class="step reveal-scroll"><span class="step-number">02</span><div class="step-icon icon-shuffle">⤨</div><h3>Todo mundo entra</h3><p>Cada pessoa se cadastra pelo convite. Quando estiver todo mundo, você sorteia.</p></article>
+          <article class="step reveal-scroll"><span class="step-number">03</span><div class="step-icon icon-gift">♧</div><h3>Segredo no e-mail</h3><p>Cada um recebe quem tirou e o que a pessoa quer ganhar. Nem você espia.</p></article>
+        </div>
+      </section>
+
+      <section class="demo reveal-scroll" id="demo" aria-labelledby="demo-title">
+        <div class="section-heading"><span class="eyebrow">Experimente</span><h2 id="demo-title">Um sorteio de mentirinha.</h2></div>
+        <p class="demo-intro">Coloque alguns nomes, sorteie e vire as cartas. No de verdade, cada pessoa só vê a própria carta — no e-mail.</p>
+        <form class="demo-form" id="demo-form">
+          <input class="field" id="demo-name" maxlength="20" placeholder="Adicione um nome" aria-label="Nome" autocomplete="off" />
+          <button class="button button-light" type="submit">Adicionar</button>
+        </form>
+        <div class="demo-chips" id="demo-chips" aria-live="polite"></div>
+        <button class="button button-dark demo-draw" type="button" id="demo-draw">Sortear <span>↗</span></button>
+        <div class="demo-cards" id="demo-cards" aria-live="polite"></div>
+      </section>
+
+      <section class="cta-strip reveal-scroll"><div><span class="eyebrow">Uma boa surpresa começa com um clique</span><h2>Partiu organizar?</h2></div><button class="button button-dark" data-open="create">Criar meu grupo <span>↗</span></button></section>
+      <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">a</span> amigo<span>oculto</span></a><span>Feito para juntar gente. E presentes.</span><span>© 2026 AmigoOculto</span></footer>
+    </main>
+
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="close-modal" aria-label="Fechar">×</button>
+        <div class="modal-kicker"><span class="sparkle">✳</span> amigooculto</div>
+        <div id="modal-content"></div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+    <script type="module" src="/app.js"></script>
+    <script type="module" src="/landing.js"></script>
+  </body>
+</html>
