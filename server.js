@@ -10,7 +10,15 @@ import {
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = join(import.meta.dirname, 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+};
+// Arquivos de texto onde %SITE_URL% vira o endereço público (tags de compartilhamento, sitemap, robots).
+const TEMPLATED = new Set(['.html', '.txt', '.xml', '.webmanifest']);
+const siteUrl = (req) => (process.env.SITE_URL ||
+  `${String(req.headers['x-forwarded-proto'] || 'http').split(',')[0]}://${req.headers.host}`).replace(/\/$/, '');
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const { BREVO_API_KEY, MAIL_FROM_EMAIL, MAIL_FROM_NAME = 'Amigo Oculto' } = process.env;
@@ -299,8 +307,14 @@ async function serveStatic(req, res) {
   const file = normalize(join(PUBLIC_DIR, path === '/' ? 'index.html' : path));
   if (!file.startsWith(PUBLIC_DIR) || !TYPES[extname(file)]) return json(res, 404, { error: 'Não encontrado.' });
   try {
-    const content = await readFile(file);
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] });
+    const ext = extname(file);
+    let content = await readFile(file);
+    if (TEMPLATED.has(ext)) content = content.toString('utf8').replaceAll('%SITE_URL%', siteUrl(req));
+    res.writeHead(200, {
+      'Content-Type': TYPES[ext],
+      // Páginas sempre atualizadas; imagens, CSS e JS podem ficar 1 hora no cache do navegador.
+      'Cache-Control': TEMPLATED.has(ext) ? 'no-cache' : 'public, max-age=3600',
+    });
     res.end(content);
   } catch {
     json(res, 404, { error: 'Não encontrado.' });

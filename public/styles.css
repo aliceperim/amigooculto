@@ -64,3 +64,5 @@ h1 .line{display:block}
 .demo-card:focus-visible{outline:3px solid #eb744f;outline-offset:3px;border-radius:8px}
 /* ---------- Reduzir movimento ---------- */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal-in,.js .reveal-scroll{opacity:1;translate:none}html{scroll-behavior:auto}}
+.whatsapp-button{background:#1f8f4e;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:12px}.whatsapp-button:hover{background:#18763f}.wa-icon{width:18px;height:18px;flex:none}.cta-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.cta-actions .button{margin-top:0}
+@media(max-width:700px){.cta-actions{width:100%;flex-direction:column}.cta-actions .button{width:100%}}

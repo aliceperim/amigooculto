@@ -140,3 +140,10 @@ cards.addEventListener('click', (event) => {
 });
 
 renderChips();
+
+// ---------- Indicar o site pelo WhatsApp ----------
+const shareSite = $('#share-site');
+if (shareSite) {
+  const text = `🎁 Bora fazer amigo oculto? Dá pra organizar tudo por aqui, de graça: cada um recebe por e-mail quem tirou.\n${location.origin}`;
+  shareSite.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+}

@@ -66,7 +66,7 @@ Remetentes de Gmail ou Hotmail funcionam para uso pessoal, mas podem cair no spa
 ## Publicação no Render
 
 1. No Render, **New → Blueprint** e escolha este repositório. O [`render.yaml`](render.yaml) já define o serviço.
-2. Preencha `BREVO_API_KEY`, `MAIL_FROM_EMAIL`, `FIREBASE_SERVICE_ACCOUNT_JSON` e `FIREBASE_WEB_CONFIG`.
+2. Preencha `BREVO_API_KEY`, `MAIL_FROM_EMAIL`, `FIREBASE_SERVICE_ACCOUNT_JSON` e `FIREBASE_WEB_CONFIG`. Opcional: `SITE_URL` com o endereço público, usado nas prévias de link e no sitemap.
 3. Adicione o domínio `*.onrender.com` do serviço aos domínios autorizados do Firebase Authentication.
 
 No plano gratuito, o serviço "dorme" sem uso, e o primeiro acesso depois disso demora cerca de um minuto.
@@ -78,6 +78,8 @@ No plano gratuito, o serviço "dorme" sem uso, e o primeiro acesso depois disso 
 - O servidor limita a criação de grupos, as entradas por convite e os reenvios, para não ser usado para enviar spam.
 
 ## Contribuindo
+
+Site: https://amigooculto-3d1h.onrender.com
 
 Sugestões e correções são bem-vindas. Abra uma issue ou um pull request.
 
