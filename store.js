@@ -17,7 +17,11 @@ function loadServiceAccount() {
   const { FIREBASE_SERVICE_ACCOUNT_JSON, FIREBASE_SERVICE_ACCOUNT_FILE } = process.env;
   try {
     // Aceita o JSON colado entre aspas simples ou duplas, como costuma ficar no .env.
-    if (FIREBASE_SERVICE_ACCOUNT_JSON) return JSON.parse(FIREBASE_SERVICE_ACCOUNT_JSON.trim().replace(/^(['"])([\s\S]*)$/, '$2'));
+    if (FIREBASE_SERVICE_ACCOUNT_JSON) {
+      const raw = FIREBASE_SERVICE_ACCOUNT_JSON.trim();
+      const quoted = raw.length > 1 && (raw[0] === "'" || raw[0] === '"') && raw.at(-1) === raw[0];
+      return JSON.parse(quoted ? raw.slice(1, -1) : raw);
+    }
     if (FIREBASE_SERVICE_ACCOUNT_FILE) return JSON.parse(readFileSync(FIREBASE_SERVICE_ACCOUNT_FILE, 'utf8'));
   } catch (error) {
     const source = FIREBASE_SERVICE_ACCOUNT_JSON ? 'FIREBASE_SERVICE_ACCOUNT_JSON' : `o arquivo ${FIREBASE_SERVICE_ACCOUNT_FILE}`;
