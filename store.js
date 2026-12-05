@@ -15,15 +15,21 @@ export const MAX_PARTICIPANTS = 40;
 
 function loadServiceAccount() {
   const { FIREBASE_SERVICE_ACCOUNT_JSON, FIREBASE_SERVICE_ACCOUNT_FILE } = process.env;
-  if (FIREBASE_SERVICE_ACCOUNT_JSON) return JSON.parse(FIREBASE_SERVICE_ACCOUNT_JSON);
-  if (FIREBASE_SERVICE_ACCOUNT_FILE) return JSON.parse(readFileSync(FIREBASE_SERVICE_ACCOUNT_FILE, 'utf8'));
+  try {
+    // Aceita o JSON colado entre aspas simples ou duplas, como costuma ficar no .env.
+    if (FIREBASE_SERVICE_ACCOUNT_JSON) return JSON.parse(FIREBASE_SERVICE_ACCOUNT_JSON.trim().replace(/^(['"])([\s\S]*)$/, '$2'));
+    if (FIREBASE_SERVICE_ACCOUNT_FILE) return JSON.parse(readFileSync(FIREBASE_SERVICE_ACCOUNT_FILE, 'utf8'));
+  } catch (error) {
+    const source = FIREBASE_SERVICE_ACCOUNT_JSON ? 'FIREBASE_SERVICE_ACCOUNT_JSON' : `o arquivo ${FIREBASE_SERVICE_ACCOUNT_FILE}`;
+    console.error(`Erro: não foi possível ler a conta de serviço do Firebase em ${source} (${error.code || 'JSON inválido'}).`);
+  }
   return null;
 }
 
 const serviceAccount = loadServiceAccount();
 const app = serviceAccount ? initializeApp({ credential: cert(serviceAccount) }) : null;
 const db = app ? getFirestore(app) : null;
-if (!db) console.warn('Aviso: Firebase não configurado; não é possível criar grupos.');
+if (!db) console.warn('Aviso: Firebase não configurado (defina FIREBASE_SERVICE_ACCOUNT_JSON); não é possível criar grupos.');
 
 export const storeEnabled = Boolean(db);
 const newId = (bytes) => randomBytes(bytes).toString('base64url');
