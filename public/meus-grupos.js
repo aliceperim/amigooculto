@@ -22,7 +22,7 @@ function renderGroups(groups) {
   const drawn = groups.filter((g) => g.status === 'drawn');
   const list = (items) => `<ul class="group-list">${items.map((g) => `
     <li>
-      <a class="group-card" href="/grupo.html#${encodeURIComponent(g.id)}">
+      <a class="group-card" href="/grupo/${encodeURIComponent(g.id)}">
         <span class="group-card-main"><strong>${escapeHtml(g.name)}</strong><span class="group-card-gift">${giftSummary(g.gift) || 'Sem regras de presente'}</span></span>
         ${statusLabel(g)}
       </a>

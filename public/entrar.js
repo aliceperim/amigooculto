@@ -1,6 +1,11 @@
 import { $, api, escapeHtml, giftSummary, personFormHtml, readPersonForm } from './shared.js';
 
-const [groupId, inviteCode] = location.hash.slice(1).split('.');
+// Endereço: /convite/:id/:codigo (links antigos /entrar.html#id.codigo continuam funcionando).
+const [groupId, inviteCode] = (location.pathname.match(/^\/convite\/([\w-]+)\/([\w-]+)/)?.slice(1) || location.hash.slice(1).split('.'))
+  .map((part) => decodeURIComponent(part || ''));
+if (groupId && inviteCode && !location.pathname.startsWith('/convite/')) {
+  history.replaceState(null, '', `/convite/${encodeURIComponent(groupId)}/${encodeURIComponent(inviteCode)}`);
+}
 const body = $('#group-body');
 const status = $('#status');
 

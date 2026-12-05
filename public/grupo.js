@@ -3,7 +3,9 @@ import {
   requireUser, settingsFormHtml,
 } from './shared.js';
 
-const groupId = location.hash.slice(1).split('.')[0];
+// Endereço: /grupo/:id (links antigos /grupo.html#id continuam funcionando).
+const groupId = decodeURIComponent(location.pathname.match(/^\/grupo\/([\w-]+)/)?.[1] || location.hash.slice(1).split('.')[0]);
+if (groupId && !location.pathname.startsWith('/grupo/')) history.replaceState(null, '', `/grupo/${encodeURIComponent(groupId)}`);
 const body = $('#group-body');
 const status = $('#status');
 const LABELS = { joined: 'Inscrito', pending: 'Na fila', sent: 'Enviado ✓', failed: 'Falhou' };
@@ -36,7 +38,7 @@ function linkBox(id, label, value, hint) {
 }
 
 function renderOpen() {
-  const inviteLink = `${location.origin}/entrar.html#${groupId}.${group.inviteCode}`;
+  const inviteLink = `${location.origin}/convite/${encodeURIComponent(groupId)}/${encodeURIComponent(group.inviteCode)}`;
   const count = group.participants.length;
   body.innerHTML = `
     ${linkBox('invite-link', 'Link de convite', inviteLink, 'Mande para o grupo. Cada pessoa entra com nome, e-mail e as respostas.')}
@@ -135,13 +137,13 @@ body.addEventListener('submit', (event) => {
 });
 
 if (!groupId) {
-  location.replace('/meus-grupos.html');
+  location.replace('/meus-grupos');
 } else {
   requireUser(body, () => {
     body.innerHTML = '<p class="intro">Carregando…</p>';
     request().then(render).catch((error) => {
       $('#group-title').textContent = 'Grupo não encontrado';
-      body.innerHTML = '<p class="intro"><a href="/meus-grupos.html">Ver meus grupos</a></p>';
+      body.innerHTML = '<p class="intro"><a href="/meus-grupos">Ver meus grupos</a></p>';
       status.textContent = error.message;
     });
   }, { intro: 'Entre na conta que criou este grupo para administrá-lo.' });

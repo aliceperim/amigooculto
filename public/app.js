@@ -36,7 +36,7 @@ async function createGroup(event) {
   status.textContent = '';
   try {
     const group = await api('/api/grupos', { method: 'POST', body: readSettingsForm(event.target), auth: true });
-    location.href = `/grupo.html#${group.id}`;
+    location.href = `/grupo/${encodeURIComponent(group.id)}`;
   } catch (error) {
     status.textContent = error.message;
     submit.disabled = false;

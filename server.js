@@ -302,9 +302,21 @@ async function handleInviteGet(req, id) {
   return [200, inviteView(group)];
 }
 
+// Endereços limpos: /convite/:id/:codigo, /grupo/:id e /meus-grupos.
+const PAGES = [
+  [/^\/convite\/[\w-]+\/[\w-]+\/?$/, 'entrar.html'],
+  [/^\/grupo\/[\w-]+\/?$/, 'grupo.html'],
+  [/^\/meus-grupos\/?$/, 'meus-grupos.html'],
+];
+
 async function serveStatic(req, res) {
   const path = new URL(req.url, 'http://localhost').pathname;
-  const file = normalize(join(PUBLIC_DIR, path === '/' ? 'index.html' : path));
+  if (path === '/meus-grupos.html') {
+    res.writeHead(301, { Location: '/meus-grupos' });
+    return res.end();
+  }
+  const page = path === '/' ? 'index.html' : PAGES.find(([pattern]) => pattern.test(path))?.[1];
+  const file = normalize(join(PUBLIC_DIR, page || path));
   if (!file.startsWith(PUBLIC_DIR) || !TYPES[extname(file)]) return json(res, 404, { error: 'Não encontrado.' });
   try {
     const ext = extname(file);
